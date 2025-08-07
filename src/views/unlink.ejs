@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlink <%= provider %> Account - CodingBuddy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #020617 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .background-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #3b82f6;
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 0.6; }
+        }
+
+        .auth-container {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .auth-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .unlink-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .avatar-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .avatar-section img {
+            border-radius: 50%;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .broken-chain {
+            width: 24px;
+            height: 24px;
+            fill: #ef4444; /* Red to indicate disconnection */
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .provider-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .warning-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .unlink-btn {
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            flex: 1;
+        }
+
+        .unlink-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.6);
+        }
+
+        .cancel-btn {
+            padding: 14px 24px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .cancel-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                margin: 1rem;
+                padding: 2rem;
+                max-width: none;
+            }
+
+            .auth-title {
+                font-size: 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 1.5rem;
+            }
+
+            .unlink-btn,
+            .cancel-btn {
+                padding: 12px 20px;
+            }
+
+            .avatar-section img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .broken-chain {
+                width: 20px;
+                height: 20px;
+            }
+
+            .provider-icon {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        .unlink-btn:focus,
+        .cancel-btn:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .unlink-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            margin: auto;
+            border: 2px solid transparent;
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="floating-particles" id="particles"></div>
+
+    <div class="auth-container">
+        <div class="logo">
+            <h1>CodingBuddy</h1>
+            <p>Connect, Learn, Grow Together</p>
+        </div>
+
+        <h2 class="auth-title">Unlink <%= provider %> Account</h2>
+
+        <div class="unlink-container">
+            <div class="avatar-section">
+                <img src="<%= user.profileImage %>" alt="User Avatar" width="80" height="80">
+                <svg class="broken-chain" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.3 6.3a.996.996 0 0 0-1.41 0l-1.41 1.41a.996.996 0 0 0 0 1.41c.39.39 1.02.39 1.41 0L17.3 7.72c.39-.39.39-1.02 0-1.42zm-9.6 9.6a.996.996 0 0 0 0 1.41l1.41 1.41c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L8.7 15.92c-.39-.39-1.02-.39-1.41 0zM20 4h-2v1.59c0 .8-.31 1.55-.88 2.12l-1.41 1.41c-.57.57-.88 1.32-.88 2.12V13h-2v2h2v1.59c0 .8.31 1.55.88 2.12l1.41 1.41c.57.57 1.32.88 2.12.88H20v2h2v-2h-1.59c-.8 0-1.55-.31-2.12-.88l-1.41-1.41c-.57-.57-.88-1.32-.88-2.12V15h2v-2h-2v-1.59c0-.8.31-1.55.88-2.12l1.41-1.41c.57-.57 1.32-.88 2.12-.88H20zm-6 4h-4v2h4zm-6 4H4v-2h2V8.41c0-.8-.31-1.55-.88-2.12L3.71 4.88C3.14 4.31 2.39 4 1.59 4H0v2h1.59c.8 0 1.55.31 2.12.88l1.41 1.41c.57.57.88 1.32.88 2.12V12H4v2h4z"/>
+                </svg>
+                <% if (provider.toLowerCase() === 'apple') { %>
+                    <svg class="provider-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                    </svg>
+                <% } else { %>
+                    <img src="/services/<%= provider %>.svg" alt="<%= provider %> Logo" class="provider-icon">
+                <% } %>
+            </div>
+
+            <p class="warning-text">
+                Are you sure you want to unlink your <%= provider %> account?
+            </p>
+            <p class="warning-text">
+                Unlinking your <%= provider %> account may limit access to certain features and prevent login with this account.
+            </p>
+
+            <form action="/auth/unlink/<%= provider %>" method="POST" id="unlinkForm">
+                <input type="hidden" name="code" value="<%= code %>">
+                <div class="action-buttons">
+                    <button type="submit" class="unlink-btn" id="unlinkBtn">Unlink</button>
+                    <a href="/auth/unlink/<%= provider %>/cancel" class="cancel-btn">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function handleFormSubmission() {
+            const form = document.getElementById('unlinkForm');
+            const unlinkBtn = document.getElementById('unlinkBtn');
+
+            form.addEventListener('submit', function(e) {
+                unlinkBtn.disabled = true;
+                unlinkBtn.classList.add('loading');
+                unlinkBtn.textContent = 'Unlinking...';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            handleFormSubmission();
+        });
+    </script>
+</body>
+</html>
